@@ -1,0 +1,25 @@
+{{ $item := .item }}
+{{ $series := .page.design.series | default "new" }}
+{{ $is_archive := eq ($item.Params.series | default "") "archive" }}
+{{ if eq $is_archive (eq $series "archive") }}
+{{ $cat_key := $item.Params.note_category | default "" }}
+{{ $cat := index (where site.Data.note_categories "key" $cat_key) 0 }}
+{{ $link := $item.Params.external_link | default $item.RelPermalink }}
+{{ $external := ne $link $item.RelPermalink }}
+<a class="note-card" data-area="{{ $cat_key }}" href="{{ $link }}"
+   {{ if $external }}target="_blank" rel="noopener"{{ end }}
+   {{ with $cat }}style="--area: {{ .color }}"{{ end }}>
+  <div class="note-card-top">
+    {{ with $cat }}<span class="area-tag note-badge">{{ .name }}</span>{{ end }}
+    <span class="note-kind">
+      {{- if strings.HasSuffix (lower $link) ".pdf" }}PDF ↗
+      {{- else }}{{ $item.Date | time.Format "Jan 2006" }} · {{ $item.ReadingTime }} min{{ end -}}
+    </span>
+  </div>
+  <h3 class="note-title">{{ $item.Title }}</h3>
+  {{ with $item.Params.summary }}<p class="note-summary">{{ . }}</p>{{ end }}
+  {{ with $item.Params.tags }}
+    <div class="pub-tags">{{ range first 3 . }}<span class="topic-tag">{{ . }}</span>{{ end }}</div>
+  {{ end }}
+</a>
+{{ end }}

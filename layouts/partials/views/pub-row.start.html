@@ -1,0 +1,19 @@
+{{/* One-publication-per-row list view (Jon Barron style), with a research-area filter bar. */}}
+{{ $pubs := where site.RegularPages "Section" "publication" }}
+<div class="mt-16 sm:mt-20 container max-w-3xl w-full">
+  <div class="pub-filter" role="group" aria-label="Filter publications by research area">
+    <button type="button" class="area-chip is-active" data-area="all" aria-pressed="true">
+      All <span class="area-count">{{ len $pubs }}</span>
+    </button>
+    {{ range site.Data.research_areas }}
+      {{ $key := .key }}
+      {{ $n := 0 }}
+      {{ range $pubs }}{{ if in (.Params.research_areas | default slice) $key }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+      {{ if $n }}
+        <button type="button" class="area-chip" data-area="{{ .key }}" aria-pressed="false" style="--area: {{ .color }}">
+          <span class="area-dot"></span>{{ .name }} <span class="area-count">{{ $n }}</span>
+        </button>
+      {{ end }}
+    {{ end }}
+  </div>
+  <div class="pub-list flex flex-col">
