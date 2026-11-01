@@ -1,0 +1,24 @@
+  </div>
+</div>
+<script>
+(() => {
+  if (window.__noteFilterInit) return;
+  window.__noteFilterInit = true;
+  document.querySelectorAll('.note-group').forEach(group => {
+    const bar = group.querySelector('.note-filter');
+    if (!bar) return;
+    const cards = group.querySelectorAll('.note-card');
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('.area-chip');
+      if (!b) return;
+      const area = b.classList.contains('is-active') && b.dataset.area !== 'all' ? 'all' : b.dataset.area;
+      bar.querySelectorAll('.area-chip').forEach(c => {
+        const on = c.dataset.area === area;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', on);
+      });
+      cards.forEach(c => { c.hidden = area !== 'all' && c.dataset.area !== area; });
+    });
+  });
+})();
+</script>

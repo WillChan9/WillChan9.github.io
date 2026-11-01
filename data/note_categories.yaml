@@ -1,0 +1,30 @@
+# Note categories (colored badge + filter). Order = filter bar order.
+# New English notes: robotics, xr, agents, math, tools (colors match the publication areas).
+# Undergraduate archive: power, embedded, signal, control.
+- key: robotics
+  name: Robotics
+  color: "#ea580c"
+- key: xr
+  name: Extended Reality
+  color: "#db2777"
+- key: agents
+  name: Agent & Reasoning
+  color: "#2563eb"
+- key: math
+  name: Math & Theory
+  color: "#7c3aed"
+- key: tools
+  name: Tools & Infra
+  color: "#475569"
+- key: power
+  name: Power Electronics
+  color: "#a16207"
+- key: embedded
+  name: Embedded Systems
+  color: "#059669"
+- key: signal
+  name: Signal & Image Processing
+  color: "#4f46e5"
+- key: control
+  name: Control Theory
+  color: "#0891b2"

@@ -1,0 +1,14 @@
+# Research areas shown as colored labels and filters on the Publications list.
+# Order here = order in the filter bar. Papers pick areas via `research_areas:` front matter.
+- key: robotics
+  name: Robotics
+  color: "#ea580c"
+- key: xr
+  name: Extended Reality
+  color: "#db2777"
+- key: agents
+  name: Agent & Reasoning
+  color: "#2563eb"
+- key: electronics
+  name: Sensing & Electronics
+  color: "#a16207"

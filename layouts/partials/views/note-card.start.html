@@ -1,0 +1,26 @@
+{{/* Boxed note cards with category badges and a category filter bar.
+     The block's `design.series` picks which notes it shows: "archive" = notes with
+     `series: archive`, anything else = all other notes (the new English notes). */}}
+{{ $series := .page.design.series | default "new" }}
+{{ $all := where site.RegularPages "Section" "notes" }}
+{{ $notes := where $all "Params.series" "archive" }}
+{{ if ne $series "archive" }}{{ $notes = where $all "Params.series" "!=" "archive" }}{{ end }}
+<div class="mt-8 container max-w-3xl w-full note-group">
+  {{ if $notes }}
+  <div class="pub-filter note-filter" role="group" aria-label="Filter notes by category">
+    <button type="button" class="area-chip is-active" data-area="all" aria-pressed="true">
+      All <span class="area-count">{{ len $notes }}</span>
+    </button>
+    {{ range site.Data.note_categories }}
+      {{ $n := len (where $notes "Params.note_category" .key) }}
+      {{ if $n }}
+        <button type="button" class="area-chip" data-area="{{ .key }}" aria-pressed="false" style="--area: {{ .color }}">
+          <span class="area-dot"></span>{{ .name }} <span class="area-count">{{ $n }}</span>
+        </button>
+      {{ end }}
+    {{ end }}
+  </div>
+  {{ else }}
+  <p class="note-empty">First notes coming soon.</p>
+  {{ end }}
+  <div class="note-grid">
